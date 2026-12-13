@@ -1,6 +1,6 @@
 plugins {
     id "java"
-    id "org.springframework.boot" version "3.5.16"
+    id "org.springframework.boot" version "4.2.0"
     id "io.spring.dependency-management" version "1.1.7"
 }
 
@@ -11,15 +11,10 @@ repositories {
     mavenCentral()
 }
 
-configurations {
-    implementation.exclude module: "spring-boot-starter-tomcat"
-}
-
 dependencies {
-    implementation "org.springframework.boot:spring-boot-starter-web"
-    implementation "org.springframework.boot:spring-boot-starter-undertow"
+    implementation "org.springframework.boot:spring-boot-starter-webmvc"
     implementation "org.springframework.boot:spring-boot-starter-webflux"
-    implementation "io.sentry:sentry-spring-boot-starter-jakarta:8.67.0"
+    implementation "io.sentry:sentry-spring-boot-4-starter:8.68.0"
 
     testImplementation "org.springframework.boot:spring-boot-starter-test"
 }
