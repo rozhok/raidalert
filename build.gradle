@@ -1,7 +1,7 @@
 plugins {
     id "java"
-    id "org.springframework.boot" version "3.4.0"
-    id "io.spring.dependency-management" version "1.1.6"
+    id "org.springframework.boot" version "3.5.16"
+    id "io.spring.dependency-management" version "1.1.7"
 }
 
 group = "com.devlify"
@@ -19,7 +19,7 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "org.springframework.boot:spring-boot-starter-undertow"
     implementation "org.springframework.boot:spring-boot-starter-webflux"
-    implementation "io.sentry:sentry-spring-boot-starter-jakarta:7.18.1"
+    implementation "io.sentry:sentry-spring-boot-starter-jakarta:8.67.0"
 
     testImplementation "org.springframework.boot:spring-boot-starter-test"
 }
