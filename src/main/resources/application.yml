@@ -2,3 +2,9 @@ logging:
   level:
     root: INFO
     ai.devlify: INFO
+
+server:
+  tomcat:
+    threads:
+      max: 10
+      min-spare: 2

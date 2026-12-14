@@ -1,9 +1,11 @@
 package com.devlify.raidalert.tuya;
 
+import com.devlify.raidalert.Http;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
-import org.springframework.web.reactive.function.client.WebClient;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 @Component
@@ -42,9 +44,7 @@ public class TuyaSwitch {
         String tokenStr = token.token();
         TuyaSignature signature = new TuyaSignature("POST", commands, time, token.clientId(), token.clientSecret(), url, tokenStr);
 
-        WebClient webClient = WebClient.builder().build();
-
-        Map response = webClient.post()
+        Map response = Http.CLIENT.post()
                 .uri("https://openapi.tuyaeu.com" + url)
                 .header("client_id", token.clientId())
                 .header("access_token", token.token())
@@ -52,10 +52,10 @@ public class TuyaSwitch {
                 .header("sign_method", "HMAC-SHA256")
                 .header("sign", signature.signature())
                 .header("mode", "cors")
-                .bodyValue(commands)
+                .contentType(new MediaType("text", "plain", StandardCharsets.UTF_8))
+                .body(commands)
                 .retrieve()
-                .bodyToMono(Map.class)
-                .block();
+                .body(Map.class);
 
         System.out.println(response);
     }

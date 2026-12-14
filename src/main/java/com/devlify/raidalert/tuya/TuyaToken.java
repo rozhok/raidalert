@@ -1,8 +1,8 @@
 package com.devlify.raidalert.tuya;
 
+import com.devlify.raidalert.Http;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import org.springframework.web.reactive.function.client.WebClient;
 
 @Component
 public class TuyaToken {
@@ -20,9 +20,7 @@ public class TuyaToken {
         String time = String.valueOf(System.currentTimeMillis());
         TuyaSignature signature = new TuyaSignature("GET", null, time, clientId, clientSecret, TOKEN_URL);
 
-        WebClient webClient = WebClient.builder().build();
-
-        TuyaTokenResponse response = webClient.get()
+        TuyaTokenResponse response = Http.CLIENT.get()
                 .uri("https://openapi.tuyaeu.com/v1.0/token?grant_type=1")
                 .header("client_id", clientId)
                 .header("secret", clientSecret)
@@ -30,8 +28,7 @@ public class TuyaToken {
                 .header("sign_method", "HMAC-SHA256")
                 .header("sign", signature.signature())
                 .retrieve()
-                .bodyToMono(TuyaTokenResponse.class)
-                .block();
+                .body(TuyaTokenResponse.class);
 
         if (response.isSuccess()) {
             return response.getResult().getAccessToken();
